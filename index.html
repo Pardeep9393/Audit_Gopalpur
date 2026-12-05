@@ -316,9 +316,9 @@
 
 <script>
 const SHEET_ID = "17Rro7ELwsY6cCaR2qt2EZ8FbwHala6QZkGAr_WG4Ywk";
-const SHEET_GID = "EAN RAW Final Summary"; // tab NAME (gid ki jagah naam se fetch hota hai)
+const SHEET_GID = "EAN Summary"; // tab NAME (gid ki jagah naam se fetch hota hai)
 const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_GID)}`;
-const BIN_SHEET_GID = "BIN RAW Final Summary"; // tab NAME
+const BIN_SHEET_GID = "Location Summary"; // tab NAME
 const BIN_GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(BIN_SHEET_GID)}`;
 
 // The 12 individual team scan-log tabs. Each has columns:
@@ -515,7 +515,7 @@ async function loadData(){
     teamTotals = teamNames.map((_, i) => cellNum(totalsRow[teamStartIdx + i]));
     notMatchTotal = cellNum(totalsRow[notMatchColIdx]);
 
-    // --- BIN RAW Final Summary (separate "BIN RAW Final Summary" tab) ---
+    // --- BIN summary (separate "Location Summary" tab) ---
     // Located by scanning for a cell whose text is exactly "Location" rather
     // than assuming a fixed row/column, since the block's exact position can shift.
     binSummary = [];
