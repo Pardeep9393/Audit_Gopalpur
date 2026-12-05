@@ -63,8 +63,8 @@
 <script>
 // ====== CONFIG: Apps Script Web App URL yahan paste karo ======
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxyKi6q83SfMMi67DNw60-N7chRV3IsKWJgehUKTdjJvfE9oBuTUnqHA27Moj4ut2ZhcQ/exec';
-// MFG + Expiry dono compulsory? (true = bharna zaroori, false = optional but ek bhara to dono chahiye)
-const REQUIRE_DATES = true;
+// MFG + Expiry optional hain (false = khali chhod sakte ho)
+const REQUIRE_DATES = false;
 const SERVER_VER = 'mfg-v4';   // Code.gs ke VER se match hona chahiye
 // ===============================================================
 
@@ -202,9 +202,9 @@ function itemHtml(i, idx){
       <div><label>Loose QTY</label><input type="number" inputmode="numeric" value="${i.loose}" oninput="upd(${idx},'loose',this.value)"></div>
     </div>
     <div class="fields f3">
-      <div><label>MFG (MM/YYYY)</label><input id="mf${idx}" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="MM/YYYY" value="${esc(i.mfg || '')}" oninput="updDate(${idx},'mfg',this.value,this)"></div>
-      <div><label>Expiry (months)</label><input id="mo${idx}" type="number" inputmode="numeric" min="0" step="1" placeholder="24 / 36" value="${esc(i.months || '')}" oninput="updDate(${idx},'months',this.value)"></div>
-      <div><label>Expiry (MM/YYYY)</label><input id="ex${idx}" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="MM/YYYY" value="${esc(i.exp || '')}" oninput="updDate(${idx},'exp',this.value,this)"></div>
+      <div><label>MFG (MM/YYYY) (optional)</label><input id="mf${idx}" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="MM/YYYY" value="${esc(i.mfg || '')}" oninput="updDate(${idx},'mfg',this.value,this)"></div>
+      <div><label>Expiry (months) (optional)</label><input id="mo${idx}" type="number" inputmode="numeric" min="0" step="1" placeholder="24 / 36" value="${esc(i.months || '')}" oninput="updDate(${idx},'months',this.value)"></div>
+      <div><label>Expiry (MM/YYYY) (optional)</label><input id="ex${idx}" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="MM/YYYY" value="${esc(i.exp || '')}" oninput="updDate(${idx},'exp',this.value,this)"></div>
     </div>
     <div class="sl${s.bad ? ' bad' : ''}" id="sl${idx}">${s.txt}</div>
     <div class="tot"><button class="sec more" onclick="scanMore()">➕ Scan more EAN</button><span>Total: <b id="tt${idx}">${total(i)}</b></span></div></div>`;
@@ -286,7 +286,7 @@ async function closeBin(){
     if (total(i) <= 0) { err = `EAN ${i.ean}: Qty 0 hai — hatao ya qty bharo.`; return render(); }
     const a = parseMY(i.mfg), b = parseMY(i.exp);
     if (REQUIRE_DATES && (!a || !b)) { err = `EAN ${i.ean}: MFG aur Expiry MM/YYYY format me bharo (ya months daalo).`; return render(); }
-    if (!REQUIRE_DATES && (!!a !== !!b)) { err = `EAN ${i.ean}: MFG aur Expiry dono MM/YYYY me bharo (ya dono khali chhodo).`; return render(); }
+    // MFG / Expiry optional: sirf ye check ki dono bhare hon to Expiry MFG se baad ki ho
     if (a && b && b <= a) { err = `EAN ${i.ean}: Expiry MFG se baad ki honi chahiye.`; return render(); }
   }
   const qty = S.items.reduce((s,i)=>s+total(i),0);
